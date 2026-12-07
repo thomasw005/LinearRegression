@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 
+# Reading Data
 data = pd.read_csv('data_nonlinear.csv')
 x = data['X']
 y = data['Y']
@@ -25,7 +26,7 @@ for epoch in range(epochs):
     dc = (2/n) * np.sum(error * x)
     dd = (2/n) * np.sum(error)
 
-    # Update coefficients
+    # Update Coefficients
     a -= learning_rate * da
     b -= learning_rate * db
     c -= learning_rate * dc
