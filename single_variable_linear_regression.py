@@ -8,6 +8,9 @@ data = pd.read_csv('data_nonlinear.csv')
 x = data['X']
 y = data['Y']
 plt.scatter(x, y)
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.legend()
 plt.show()
 
 # Initial Coefficients
@@ -35,3 +38,13 @@ for epoch in range(epochs):
 
 print("Final coefficients:")
 print(f"a = {a}, b = {b}, c = {c}, d = {d}")
+
+# Prediction Results
+y_pred = a*x**3 + b*x**2 + c*x + d
+plt.scatter(x, y, label = 'Original Data')
+plt.scatter(x, y_pred, label = 'Predicted Data', color='red')
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Original vs Predicted')
+plt.legend()
+plt.show()
